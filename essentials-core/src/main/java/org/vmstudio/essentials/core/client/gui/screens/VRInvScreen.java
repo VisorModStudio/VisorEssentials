@@ -555,7 +555,7 @@ public class VRInvScreen extends VRInvEffectInvScreen implements AbstractContain
     *///?}
 
     //? if >=1.20.2 && <1.21.2 {
-    /*    @Override
+        /*@Override
         public void setupGhostRecipe(RecipeHolder<?> recipe, List<Slot> slots) {
             if (!recipeBookAvailable) {
                 return;
@@ -566,7 +566,7 @@ public class VRInvScreen extends VRInvEffectInvScreen implements AbstractContain
             this.placeRecipe(this.menu.getGridWidth(), this.menu.getGridHeight(), this.menu.getResultSlotIndex(), recipe, recipe.value().getIngredients().iterator(), 0);
         }
     *///?} elif <1.20.2 {
-    /*    @Override
+        /*@Override
         public void setupGhostRecipe(Recipe<?> recipe, List<Slot> slots) {
             if (!recipeBookAvailable) {
                 return;
@@ -579,15 +579,15 @@ public class VRInvScreen extends VRInvEffectInvScreen implements AbstractContain
     *///?}
 
     //? if >=1.21 && <1.21.2 {
-    /*    @Override
+        /*@Override
         public void addItemToSlot(Ingredient ingredient, int slotIndex, int maxAmount, int gridX, int gridY) {
     *///?} elif <1.21 {
-    /*    @Override
+        /*@Override
         public void addItemToSlot(Iterator<Ingredient> ingredients, int slotIndex, int maxAmount, int gridX, int gridY) {
             Ingredient ingredient = ingredients.next();
     *///?}
     //? if <1.21.2 {
-    /*        if (!ingredient.isEmpty()) {
+            /*if (!ingredient.isEmpty()) {
                 addGhostIngredient(ingredient, this.menu.slots.get(slotIndex));
             }
         }

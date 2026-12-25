@@ -9,39 +9,36 @@ pluginManagement {
         maven { name = "Stonecutter"; url = "https://maven.kikugie.dev/releases" }
     }
 }
-
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { name = "JitPack"; url = "https://jitpack.io" }
+    }
+    dependencies {
+        classpath "com.github.MultiversionLib:MultiversionGradle:0.1.0"
+    }
+}
 plugins {
-    id "dev.kikugie.stonecutter" version "0.9.8"
+    id "dev.kikugie.stonecutter" version "0.10"
     // Downloads a JDK when the one required by `java_version` is not installed
     id "org.gradle.toolchains.foojay-resolver-convention" version "1.0.0"
 }
+apply plugin: "me.phoenixra.multiversion.settings"
 
 rootProject.name = "VisorEssentials"
 
-// ----- Version targets from stonecutter.properties.toml -----------------
-def targets = stonecutter.properties.rawOrNull("targets")
-if (targets == null) {
-    throw new GradleException("stonecutter.properties.toml needs a [targets] table!")
-}
-def loadersByVersion = new TreeMap()
-targets.asMap().each { version, loaders ->
-    loadersByVersion[version] = loaders.asList().collect { it.asPrimitive().content.toString() }
-}
-def versionsFor = { String loader -> loadersByVersion.findAll { it.value.contains(loader) }.keySet() as String[] }
-
 // ----- StoneCutter create -----------------------------------------
 stonecutter {
-    kotlinController = false            // use Groovy
     centralScript = "build.gradle"      // <branch>/build.gradle
 
     create(rootProject) {
         // Loader independent branch: the addon itself, compiled into every loader jar
-        branch("essentials-core") { versions(loadersByVersion.keySet() as String[]) }
+        branch("essentials-core") { versions(multiversion.versions) }
 
         // Mod Loader branches
-        branch("essentials-fabric") { versions(versionsFor("fabric")) }
-        branch("essentials-forge")  { versions(versionsFor("forge")) }
-        branch("essentials-neoforge") { versions(versionsFor("neoforge")) }
+        branch("essentials-fabric") { versions(multiversion.versionsFor("fabric")) }
+        branch("essentials-forge")  { versions(multiversion.versionsFor("forge")) }
+        branch("essentials-neoforge") { versions(multiversion.versionsFor("neoforge")) }
 
         // Main version, should be used for git commits
         vcsVersion = "26.3"

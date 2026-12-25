@@ -20,21 +20,23 @@ dependencies {
     modCompileOnly visorApi(loader)
 }
 
-def mcversion = mcversionCoreLayout()
-def mcversionSpec = mcversion.excludeSpec(minecraft_version)
-def mcversionParked = mcversion.parkedSources(project, minecraft_version)
 compileJava {
     dependsOn configurations.coreJava
-    source configurations.coreJava, mcversionParked
-    exclude { element -> mcversionSpec.isSatisfiedBy(element) }
+    source configurations.coreJava
 }
 processResources {
     dependsOn configurations.coreResources
     from configurations.coreResources
 }
 sourcesJar {
-    from configurations.coreJava, mcversionParked
-    exclude { element -> mcversionSpec.isSatisfiedBy(element) }
+    from configurations.coreJava
+}
+
+// ---- pack.mcmeta ----------------------------------------------------------------------------
+multiversion {
+    modLoaderTools.packMcmeta {
+        description = mod_description
+    }
 }
 
 // ---- Mod jar --------------------------------------------------------------------------------

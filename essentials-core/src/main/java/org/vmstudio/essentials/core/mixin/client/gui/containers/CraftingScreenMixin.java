@@ -1,4 +1,4 @@
-// #!MC-VERSION:: 1.21.3+
+//? if >=1.21.3 {
 package org.vmstudio.essentials.core.mixin.client.gui.containers;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -41,7 +41,7 @@ public abstract class CraftingScreenMixin
     //? if >=26.1 {
     @ModifyExpressionValue(method = "extractBackground", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/screens/inventory/CraftingScreen;CRAFTING_TABLE_LOCATION:Lnet/minecraft/resources/Identifier;"))
     //?} else {
-    /*@ModifyExpressionValue(method = "renderBg", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/screens/inventory/CraftingScreen;CRAFTING_TABLE_LOCATION:Lnet/minecraft/resources/Identifier;"))
+    /*@ModifyExpressionValue(method = "renderBg", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/screens/inventory/CraftingScreen;CRAFTING_TABLE_LOCATION:Lnet/minecraft/resources/ResourceLocation;"))
     *///?}
     private Identifier visorEssentials$background(Identifier original){
         return visorEssentials$isVRContainer() ? visorEssentials$VrTexture : original;
@@ -61,3 +61,4 @@ public abstract class CraftingScreenMixin
     }
 
 }
+//?}

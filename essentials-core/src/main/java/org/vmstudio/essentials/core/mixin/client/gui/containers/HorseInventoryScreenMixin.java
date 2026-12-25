@@ -1,4 +1,4 @@
-// #!MC-VERSION:: 1.21.11+
+//? if >=1.21.11 {
 package org.vmstudio.essentials.core.mixin.client.gui.containers;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -74,3 +74,4 @@ public abstract class HorseInventoryScreenMixin<T extends AbstractMountInventory
         return visorEssentials$VrTexture != null;
     }
 }
+//?}

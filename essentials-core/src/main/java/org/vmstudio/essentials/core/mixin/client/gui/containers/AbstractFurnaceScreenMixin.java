@@ -1,4 +1,4 @@
-// #!MC-VERSION:: 1.21.3+
+//? if >=1.21.3 {
 package org.vmstudio.essentials.core.mixin.client.gui.containers;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -60,7 +60,7 @@ public abstract class AbstractFurnaceScreenMixin <T extends AbstractFurnaceMenu>
     //? if >=26.1 {
     @ModifyExpressionValue(method = "extractBackground", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractFurnaceScreen;texture:Lnet/minecraft/resources/Identifier;", ordinal = 0))
     //?} else {
-    /*@ModifyExpressionValue(method = "renderBg", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractFurnaceScreen;texture:Lnet/minecraft/resources/Identifier;", ordinal = 0))
+    /*@ModifyExpressionValue(method = "renderBg", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractFurnaceScreen;texture:Lnet/minecraft/resources/ResourceLocation;", ordinal = 0))
     *///?}
     private Identifier visorEssentials$background(Identifier original){
         return visorEssentials$isVRContainer() ? visorEssentials$VrTexture : original;
@@ -79,3 +79,4 @@ public abstract class AbstractFurnaceScreenMixin <T extends AbstractFurnaceMenu>
         return visorEssentials$VrTexture != null;
     }
 }
+//?}

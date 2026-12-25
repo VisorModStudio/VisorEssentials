@@ -1,4 +1,4 @@
-// #!MC-VERSION:: 1.21.8+
+//? if >=1.21.8 {
 package org.vmstudio.essentials.core.mixin.client.gui.containers;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -318,3 +318,4 @@ public abstract class AbstractContainerScreenMixin <T extends AbstractContainerM
         return visorEssentials$edgeHeight;
     }
 }
+//?}

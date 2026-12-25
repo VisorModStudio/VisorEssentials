@@ -30,7 +30,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 /*import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 *///?}
 
-// GUI adapters Visor's McGuiUtils has no counterpart for
+// GUI adapters Visor's compatibility/mcversion has no counterpart for
 public class EssentialsGuiUtils {
     private EssentialsGuiUtils() {
         throw new UnsupportedOperationException("This is an utility class and cannot be instantiated");

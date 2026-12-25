@@ -1,4 +1,4 @@
-// #!MC-VERSION:: 1.21.3+
+//? if >=1.21.3 {
 package org.vmstudio.essentials.core.mixin.client.gui.containers;
 
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -50,3 +50,4 @@ public abstract class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu>
         }
     }
 }
+//?}

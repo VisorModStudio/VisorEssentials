@@ -1,4 +1,4 @@
-// #!MC-VERSION:: 1.21.3+
+//? if >=1.21.3 {
 package org.vmstudio.essentials.core.mixin.client.gui.containers;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -34,3 +34,4 @@ public abstract class GhostSlotsMixin {
         original.call(ingredients, onVRSlots);
     }
 }
+//?}

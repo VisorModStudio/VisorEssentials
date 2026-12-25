@@ -19,18 +19,6 @@ loom {
     }
 }
 
-// NeoForge 1.20.5+ reads META-INF/neoforge.mods.toml -> 1.20.4 and older read META-INF/mods.toml
-if (stonecutter.eval(minecraft_version, "<1.20.5")) {
-    processResources {
-        filesMatching("META-INF/neoforge.mods.toml") { name = "mods.toml" }
-    }
-}
-
-// NeoForge 20.4 made the deprecated "mandatory" dependency field a hard error
-if (stonecutter.eval(minecraft_version, ">=1.20.4")) {
-    processResources {
-        filesMatching("META-INF/neoforge.mods.toml") {
-            filter { String line -> line.replace("mandatory = true", "type = \"required\"") }
-        }
-    }
+multiversion {
+    modLoaderTools.neoForgeModsToml { }
 }

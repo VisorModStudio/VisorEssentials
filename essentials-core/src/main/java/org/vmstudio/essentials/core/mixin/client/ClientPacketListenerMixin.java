@@ -1,4 +1,4 @@
-// #!MC-VERSION:: 1.21.3+
+//? if >=1.21.3 {
 package org.vmstudio.essentials.core.mixin.client;
 
 import net.minecraft.client.ClientRecipeBook;
@@ -120,3 +120,4 @@ public class ClientPacketListenerMixin {
         listener.fillGhostRecipe(recipeDisplay);
     }
 }
+//?}
