@@ -15,14 +15,14 @@ import org.vmstudio.visor.api.common.addon.VisorAddon;
 import org.vmstudio.visor.api.common.network.VisorChannel;
 import org.vmstudio.visor.api.common.network.VisorNetwork;
 import org.vmstudio.visor.api.common.network.VisorPayloadToServer;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McIdentifier;
 
 import java.util.function.Predicate;
 
 public final class EssentialsChannel {
 
     public static final Identifier ID =
-            McVersionUtils.newResourceLoc(VisorEssentials.MOD_ID, "channel");
+            McIdentifier.create(VisorEssentials.MOD_ID, "channel");
     public static final int NETWORK_VERSION = 2; // 2: bow draw cancel payload
 
     private static VisorChannel INSTANCE;

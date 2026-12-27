@@ -3,7 +3,7 @@
 
 import org.vmstudio.essentials.core.client.extensions.AbstractContainerScreenExtension;
 import org.vmstudio.essentials.core.common.VisorEssentials;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McIdentifier;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.HorseInventoryScreen;
@@ -24,7 +24,7 @@ public abstract class HorseInventoryScreenMixin
         implements AbstractContainerScreenExtension {
 
     @Unique
-    private ResourceLocation visorEssentials$VrTexture = McVersionUtils.newResourceLoc(
+    private ResourceLocation visorEssentials$VrTexture = McIdentifier.create(
             VisorEssentials.MOD_ID,
             "textures/gui/container/horse.png"
     );

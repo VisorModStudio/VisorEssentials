@@ -2,8 +2,8 @@ package org.vmstudio.essentials.core.mixin.client.gui.containers;
 
 import org.vmstudio.essentials.core.client.extensions.AbstractContainerScreenExtension;
 import org.vmstudio.essentials.core.common.VisorEssentials;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionUtils;
-import org.vmstudio.visor.api.compatibility.mcversion.gui.McGuiUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McIdentifier;
+import org.vmstudio.visor.api.compatibility.multiversion.gui.McGuiGraphics;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
@@ -23,7 +23,7 @@ public abstract class AnvilScreenMixin
         extends ItemCombinerScreen<AnvilMenu>
         implements AbstractContainerScreenExtension {
     @Unique
-    private Identifier visorEssentials$VrTexture = McVersionUtils.newResourceLoc(
+    private Identifier visorEssentials$VrTexture = McIdentifier.create(
             VisorEssentials.MOD_ID,
             "textures/gui/container/anvil.png"
     );
@@ -56,7 +56,7 @@ public abstract class AnvilScreenMixin
     /*@Redirect(method = "renderBg", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/ItemCombinerScreen;renderBg(Lnet/minecraft/client/gui/GuiGraphics;FII)V"))
     private void visorEssentials$background(ItemCombinerScreen instance, GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY){
         if(visorEssentials$isVRContainer()) {
-            McGuiUtils.blit(guiGraphics, visorEssentials$VrTexture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+            McGuiGraphics.blit(guiGraphics, visorEssentials$VrTexture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
             this.renderErrorIcon(guiGraphics, this.leftPos, this.topPos);
             return;
         }

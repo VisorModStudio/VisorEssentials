@@ -4,7 +4,7 @@
 import org.vmstudio.essentials.core.client.extensions.AbstractContainerScreenExtension;
 import org.vmstudio.essentials.core.client.gui.RecipeBookButton;
 import org.vmstudio.essentials.core.common.VisorEssentials;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McIdentifier;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -35,7 +35,7 @@ public abstract class CraftingScreenMixin
     @Shadow private boolean widthTooNarrow;
 
     @Unique
-    private ResourceLocation visorEssentials$VrTexture = McVersionUtils.newResourceLoc(
+    private ResourceLocation visorEssentials$VrTexture = McIdentifier.create(
             VisorEssentials.MOD_ID,
             "textures/gui/container/crafting_table.png"
             );

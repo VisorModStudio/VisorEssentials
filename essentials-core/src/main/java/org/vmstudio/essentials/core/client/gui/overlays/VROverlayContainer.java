@@ -1,11 +1,9 @@
 package org.vmstudio.essentials.core.client.gui.overlays;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import lombok.Getter;
 import lombok.Setter;
 import org.vmstudio.essentials.core.client.EssentialsClientSettings;
 import org.vmstudio.essentials.core.client.extensions.AbstractContainerScreenExtension;
-import org.vmstudio.essentials.core.client.gui.VRDoubleClick;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -29,14 +27,12 @@ import org.vmstudio.visor.api.client.gui.overlays.framework.screen.VROverlayScre
 import org.vmstudio.visor.api.client.player.pose.PlayerPoseType;
 import org.vmstudio.visor.api.common.addon.VisorAddon;
 import org.vmstudio.visor.api.common.addon.component.ComponentPriority;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionClientUtils;
-import org.vmstudio.visor.api.compatibility.mcversion.gui.McGuiUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McMinecraftClient;
+import org.vmstudio.visor.api.compatibility.multiversion.gui.McScreen;
 
 public class VROverlayContainer extends VROverlayScreenInScreen<AbstractContainerScreen<?>> {
 
     public static final String ID = "container";
-
-    private final VRDoubleClick clicks = new VRDoubleClick();
 
 
     @Getter
@@ -83,7 +79,7 @@ public class VROverlayContainer extends VROverlayScreenInScreen<AbstractContaine
             setEnabled(false);
             return;
         }
-        if (McVersionClientUtils.screen() != null || minecraft.player == null) {
+        if (McMinecraftClient.screen() != null || minecraft.player == null) {
             setEnabled(false);
             return;
         }
@@ -282,7 +278,7 @@ public class VROverlayContainer extends VROverlayScreenInScreen<AbstractContaine
         }
 
 
-        if (McVersionClientUtils.screen() != null) {
+        if (McMinecraftClient.screen() != null) {
             return false;
         }
 
@@ -325,18 +321,8 @@ public class VROverlayContainer extends VROverlayScreenInScreen<AbstractContaine
         }else {
             setEnabled(true);
         }
-        McGuiUtils.initScreen(screen, width, height);
+        McScreen.initScreen(screen, width, height);
         updatePose(1);
-    }
-
-    @Override
-    protected boolean onMouseClicked(double mouseX, double mouseY, int buttonType) {
-        if (screen == null
-                || buttonType == InputConstants.MOUSE_BUTTON_LEFT && (isCursorOnResizeHandle(getRawMouseX(), getRawMouseY())
-                || isCursorOnDragHandle(getRawMouseX(), getRawMouseY()))) {
-            return super.onMouseClicked(mouseX, mouseY, buttonType);
-        }
-        return clicks.mouseClicked(screen, mouseX, mouseY, buttonType);
     }
 
     public boolean isAttachedTo(BlockPos blockPos){

@@ -9,7 +9,7 @@ import org.vmstudio.essentials.core.client.gui.VRSlotRenderContext;
 import org.vmstudio.visor.api.VisorAPI;
 import org.vmstudio.visor.api.client.gui.overlays.framework.screen.VROverlayScreenInScreen;
 import org.vmstudio.visor.api.client.gui.overlays.framework.template.VROverlayTemplateScreenInScreen;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionClientUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McMinecraftClient;
 import org.vmstudio.essentials.core.client.gui.ContainerSlot;
 import org.vmstudio.essentials.core.client.extensions.AbstractContainerScreenExtension;
 import net.minecraft.client.gui.screens.Screen;
@@ -89,7 +89,7 @@ public abstract class AbstractContainerScreenMixin <T extends AbstractContainerM
                 .getFocusedOverlay();
         if(focused != null
                 && focused.getId().equals("game_screen")){
-            if(McVersionClientUtils.screen() == this){
+            if(McMinecraftClient.screen() == this){
                 return false;
             }
         }

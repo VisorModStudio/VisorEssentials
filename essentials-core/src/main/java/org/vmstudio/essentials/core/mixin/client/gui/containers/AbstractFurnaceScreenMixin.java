@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.vmstudio.essentials.core.client.extensions.AbstractContainerScreenExtension;
 import org.vmstudio.essentials.core.common.VisorEssentials;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McIdentifier;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.*;
 import net.minecraft.network.chat.Component;
@@ -34,17 +34,17 @@ public abstract class AbstractFurnaceScreenMixin <T extends AbstractFurnaceMenu>
     @Inject(method = "<init>", at = @At("TAIL"))
     public void visorEssentials$onInit(CallbackInfo ci) {
         if(((Object)this) instanceof BlastFurnaceScreen) {
-            visorEssentials$VrTexture = McVersionUtils.newResourceLoc(
+            visorEssentials$VrTexture = McIdentifier.create(
                     VisorEssentials.MOD_ID,
                     "textures/gui/container/blast_furnace.png"
             );
         } else if (((Object)this) instanceof SmokerScreen) {
-            visorEssentials$VrTexture = McVersionUtils.newResourceLoc(
+            visorEssentials$VrTexture = McIdentifier.create(
                     VisorEssentials.MOD_ID,
                     "textures/gui/container/smoker.png"
             );
         } else if(((Object)this) instanceof FurnaceScreen){
-            visorEssentials$VrTexture = McVersionUtils.newResourceLoc(
+            visorEssentials$VrTexture = McIdentifier.create(
                     VisorEssentials.MOD_ID,
                     "textures/gui/container/furnace.png"
             );

@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.vmstudio.essentials.core.client.extensions.AbstractContainerScreenExtension;
 import org.vmstudio.essentials.core.common.VisorEssentials;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McIdentifier;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
@@ -23,7 +23,7 @@ public abstract class CraftingScreenMixin
         implements AbstractContainerScreenExtension {
 
     @Unique
-    private Identifier visorEssentials$VrTexture = McVersionUtils.newResourceLoc(
+    private Identifier visorEssentials$VrTexture = McIdentifier.create(
             VisorEssentials.MOD_ID,
             "textures/gui/container/crafting_table.png"
             );

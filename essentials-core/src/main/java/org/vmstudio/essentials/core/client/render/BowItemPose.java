@@ -15,7 +15,7 @@ import org.vmstudio.visor.api.client.render.decoration.hand.VRHandItemPose;
 import org.vmstudio.visor.api.common.HandType;
 import org.vmstudio.visor.api.common.addon.VisorAddon;
 import org.vmstudio.visor.api.common.addon.component.ComponentPriority;
-import org.vmstudio.visor.api.compatibility.mcversion.render.McRenderUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.render.vertex.McPoseStack;
 
 @RegisterVRItemPose
 public class BowItemPose extends VRHandItemPose {
@@ -53,7 +53,7 @@ public class BowItemPose extends VRHandItemPose {
         rotation.mul(Axis.XP.rotationDegrees(yaw));
 
         stack.translate(translateX, translateY, translateZ);
-        McRenderUtils.rotate(stack, rotation);
+        McPoseStack.rotate(stack, rotation);
         stack.scale(scale, scale, scale);
     }
 

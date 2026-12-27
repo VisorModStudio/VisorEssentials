@@ -14,7 +14,6 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
-import org.lwjgl.opengl.GL30;
 import org.vmstudio.essentials.core.client.EssentialsClientSettings;
 import org.vmstudio.visor.api.ModLoader;
 import org.vmstudio.visor.api.VisorAPI;
@@ -26,15 +25,17 @@ import org.vmstudio.visor.api.common.addon.VisorAddon;
 import org.vmstudio.visor.api.common.eventbus.listener.VREventHandler;
 import org.vmstudio.visor.api.common.eventbus.listener.VREventListener;
 import org.vmstudio.visor.api.common.player.VRPose;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionClientUtils;
-import org.vmstudio.visor.api.compatibility.mcversion.render.McGlState;
-import org.vmstudio.visor.api.compatibility.mcversion.render.McRenderUtils;
-import org.vmstudio.visor.api.compatibility.mcversion.render.McShaders;
-import org.vmstudio.visor.api.compatibility.mcversion.render.McVertexBuilder;
+import org.vmstudio.visor.api.compatibility.multiversion.McCamera;
+import org.vmstudio.visor.api.compatibility.multiversion.render.McGameRenderer;
+import org.vmstudio.visor.api.compatibility.multiversion.render.pipeline.McBlendFactor;
+import org.vmstudio.visor.api.compatibility.multiversion.render.pipeline.McRenderPipeline;
+import org.vmstudio.visor.api.compatibility.multiversion.render.pipeline.McShaders;
+import org.vmstudio.visor.api.compatibility.multiversion.render.pipeline.McVertexBuilder;
+import org.vmstudio.visor.api.compatibility.multiversion.render.vertex.McPoseStack;
 
 //? if >=26.2 {
 import net.minecraft.network.chat.Component;
-import org.vmstudio.visor.api.compatibility.mcversion.render.McFeatureRenderer;
+import org.vmstudio.visor.api.compatibility.multiversion.render.McFeatureRenderDispatcher;
 //?} else {
 /*import net.minecraft.client.renderer.MultiBufferSource;
 *///?}
@@ -55,6 +56,15 @@ public class RemoteOverlayRenderHelper implements VREventListener {
     private static final float DISPLAY_SIZE = 0.8f;
     private static final float DISPLAY_TEXT_SCALE = 0.01f;
     private static final float DISPLAY_TEXT_Z_OFFSET = 0.01f;
+
+    private static final McRenderPipeline DISPLAY_PIPELINE = McRenderPipeline
+            .builder(McShaders.Core.POSITION_COLOR, DefaultVertexFormat.POSITION_COLOR, PrimitiveTopology.QUADS)
+            .withDepthWrite(false)
+            .withBlend(McBlendFactor.SRC_ALPHA, McBlendFactor.ONE_MINUS_SRC_ALPHA,
+                    McBlendFactor.ONE_MINUS_DST_ALPHA, McBlendFactor.ONE)
+            .withCull(false)
+            .withColorWrite(true, false)
+            .build();
 
     public RemoteOverlayRenderHelper(@NotNull VisorAddon owner) {
         VisorAPI.eventBus().registerListener(owner, this);
@@ -111,15 +121,14 @@ public class RemoteOverlayRenderHelper implements VREventListener {
         overlays.sort(Comparator.comparingDouble(OverlayRenderData::distanceToCameraSq).reversed());
 
         for (OverlayRenderData overlay : overlays) {
-            setupOverlayRenderState();
             poseStack.pushPose();
             poseStack.translate(
                     overlay.position().x - cameraPos.x,
                     overlay.position().y - cameraPos.y,
                     overlay.position().z - cameraPos.z
             );
-            McRenderUtils.rotate(poseStack, Axis.YP.rotationDegrees(-overlay.rotationAngles().yaw()));
-            McRenderUtils.rotate(poseStack, Axis.XP.rotationDegrees(overlay.rotationAngles().pitch()));
+            McPoseStack.rotate(poseStack, Axis.YP.rotationDegrees(-overlay.rotationAngles().yaw()));
+            McPoseStack.rotate(poseStack, Axis.XP.rotationDegrees(overlay.rotationAngles().pitch()));
             renderPlaceholderQuad(
                     poseStack.last().pose(),
                     DISPLAY_COLOR,
@@ -130,29 +139,6 @@ public class RemoteOverlayRenderHelper implements VREventListener {
             renderPlaceholderText(poseStack, minecraft.font, overlay.cameraBehind());
             poseStack.popPose();
         }
-
-        McGlState.depthFunc(GL30.GL_LEQUAL);
-        McGlState.depthMask(true);
-        McGlState.enableDepthTest();
-        McGlState.colorMask(true, true, true, true);
-        McGlState.defaultBlendFunc();
-        McGlState.disableBlend();
-        McGlState.enableCull();
-    }
-
-    private static void setupOverlayRenderState() {
-        McGlState.enableBlend();
-        McGlState.blendFuncSeparate(
-                McGlState.Blend.SRC_ALPHA,
-                McGlState.Blend.ONE_MINUS_SRC_ALPHA,
-                McGlState.Blend.ONE_MINUS_DST_ALPHA,
-                McGlState.Blend.ONE
-        );
-        McGlState.disableCull();
-        McGlState.colorMask(true, true, true, false);
-        McGlState.depthFunc(GL30.GL_LEQUAL);
-        McGlState.depthMask(false);
-        McGlState.enableDepthTest();
     }
 
     private static @NotNull Vector3f getIndicatorPosition(@NotNull VRPose hmdPose,
@@ -180,11 +166,11 @@ public class RemoteOverlayRenderHelper implements VREventListener {
         poseStack.pushPose();
         poseStack.translate(0.0F, 0.0F, backSide ? -DISPLAY_TEXT_Z_OFFSET : DISPLAY_TEXT_Z_OFFSET);
         if (backSide) {
-            McRenderUtils.rotate(poseStack, Axis.YP.rotationDegrees(180.0F));
+            McPoseStack.rotate(poseStack, Axis.YP.rotationDegrees(180.0F));
         }
         poseStack.scale(DISPLAY_TEXT_SCALE, -DISPLAY_TEXT_SCALE, DISPLAY_TEXT_SCALE);
         //? if >=26.2 {
-        McFeatureRenderer.collector().submitText(
+        McFeatureRenderDispatcher.collector().submitText(
                 poseStack,
                 textX,
                 textY,
@@ -196,7 +182,7 @@ public class RemoteOverlayRenderHelper implements VREventListener {
                 0,
                 0
         );
-        McFeatureRenderer.render();
+        McFeatureRenderDispatcher.render();
         //?} else {
         /*font.drawInBatch(
                 DISPLAY_TEXT,
@@ -276,10 +262,8 @@ public class RemoteOverlayRenderHelper implements VREventListener {
         float b = color.getBlue();
         float a = color.getAlpha();
 
-        McShaders.use(McShaders.Core.POSITION_COLOR);
-
         McVertexBuilder bufferBuilder = McVertexBuilder.get();
-        bufferBuilder.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        bufferBuilder.begin(DISPLAY_PIPELINE);
         bufferBuilder.vertex(poseMatrix, -halfSize, -halfHeight, 0f).color(r, g, b, a).endVertex();
         bufferBuilder.vertex(poseMatrix, halfSize, -halfHeight, 0f).color(r, g, b, a).endVertex();
         bufferBuilder.vertex(poseMatrix, halfSize, halfHeight, 0f).color(r, g, b, a).endVertex();
@@ -292,17 +276,12 @@ public class RemoteOverlayRenderHelper implements VREventListener {
             return;
         }
 
-        Minecraft minecraft = Minecraft.getInstance();
-        //? if >=26.2 {
-        Camera camera = minecraft.gameRenderer.mainCamera();
-        //?} else {
-        /*Camera camera = minecraft.gameRenderer.getMainCamera();
-        *///?}
+        Camera camera = McGameRenderer.mainCamera(Minecraft.getInstance().gameRenderer);
         if (camera == null) {
             return;
         }
 
-        render(poseStack, McVersionClientUtils.cameraPosition(camera), partialTicks);
+        render(poseStack, McCamera.position(camera), partialTicks);
     }
 
     private record RotationAngles(float yaw, float pitch) {}

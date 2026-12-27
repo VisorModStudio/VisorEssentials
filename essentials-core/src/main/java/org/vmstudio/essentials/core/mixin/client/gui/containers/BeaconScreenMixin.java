@@ -3,7 +3,7 @@ package org.vmstudio.essentials.core.mixin.client.gui.containers;
 import org.vmstudio.essentials.core.client.gui.ContainerSlot;
 import org.vmstudio.essentials.core.client.extensions.AbstractContainerScreenExtension;
 import org.vmstudio.essentials.core.common.VisorEssentials;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McIdentifier;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.BeaconScreen;
 import net.minecraft.network.chat.Component;
@@ -27,7 +27,7 @@ public abstract class BeaconScreenMixin
         implements AbstractContainerScreenExtension {
 
     @Unique
-    private Identifier visorEssentials$VrTexture = McVersionUtils.newResourceLoc(
+    private Identifier visorEssentials$VrTexture = McIdentifier.create(
             VisorEssentials.MOD_ID,
             "textures/gui/container/beacon.png"
     );

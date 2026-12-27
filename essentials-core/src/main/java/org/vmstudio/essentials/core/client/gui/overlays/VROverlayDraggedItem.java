@@ -13,7 +13,6 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 import org.vmstudio.essentials.core.client.EssentialsClientSettings;
 import org.vmstudio.essentials.core.common.VisorEssentials;
-import org.vmstudio.essentials.core.compatibility.mcversion.EssentialsGuiUtils;
 import org.vmstudio.visor.api.VisorAPI;
 import org.vmstudio.visor.api.client.ClientFeature;
 import org.vmstudio.visor.api.client.events.AllowClientFeatureVREvent;
@@ -31,8 +30,9 @@ import org.vmstudio.visor.api.common.addon.VisorAddon;
 import org.vmstudio.visor.api.common.addon.component.ComponentPriority;
 import org.vmstudio.visor.api.common.eventbus.listener.VREventHandler;
 import org.vmstudio.visor.api.common.eventbus.listener.VREventListener;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionClientUtils;
-import org.vmstudio.visor.api.compatibility.mcversion.gui.McGuiUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McMinecraftClient;
+import org.vmstudio.visor.api.compatibility.multiversion.gui.McGuiGraphics;
+import org.vmstudio.visor.api.compatibility.multiversion.world.player.McMultiPlayerGameMode;
 
 
 public class VROverlayDraggedItem extends VROverlayScreen
@@ -131,20 +131,20 @@ public class VROverlayDraggedItem extends VROverlayScreen
 
 
     @Override
-    protected boolean onMouseClicked(double d, double e, int i) {
+    public boolean mcMouseClicked(double mouseX, double mouseY, int button, int modifiers, boolean doubleClick) {
         if(minecraft.player.containerMenu instanceof CreativeModeInventoryScreen.ItemPickerMenu itemPickerMenu){
-            if (i == InputConstants.MOUSE_BUTTON_LEFT) {
+            if (button == InputConstants.MOUSE_BUTTON_LEFT) {
                 dropCreative(itemPickerMenu.getCarried());
                 itemPickerMenu.setCarried(ItemStack.EMPTY);
             }
 
-            if (i == InputConstants.MOUSE_BUTTON_RIGHT) {
+            if (button == InputConstants.MOUSE_BUTTON_RIGHT) {
                 dropCreative(itemPickerMenu.getCarried().split(1));
             }
         }else {
-            EssentialsGuiUtils.pickupClick(
+            McMultiPlayerGameMode.pickupClick(
                     this.minecraft.gameMode, this.minecraft.player,
-                    minecraft.player.containerMenu.containerId, -999, i
+                    minecraft.player.containerMenu.containerId, -999, button
             );
         }
         return true;
@@ -164,21 +164,21 @@ public class VROverlayDraggedItem extends VROverlayScreen
                                     ItemStack itemStack,
                                     int posX, int posY,
                                     String string) {
-        McGuiUtils.pushPose(guiGraphics);
-        McGuiUtils.renderItem(guiGraphics, itemStack, posX, posY);
-        McGuiUtils.renderItemDecorations(
+        McGuiGraphics.pushPose(guiGraphics);
+        McGuiGraphics.renderItem(guiGraphics, itemStack, posX, posY);
+        McGuiGraphics.renderItemDecorations(
                 guiGraphics,
                 this.font,
                 itemStack,
                 posX, posY, string
         );
-        McGuiUtils.popPose(guiGraphics);
+        McGuiGraphics.popPose(guiGraphics);
     }
 
     private boolean supportsDragging(VROverlay overlay){
         if(overlay != null
                 && overlay.getId().equals("game_screen")){
-            if(McVersionClientUtils.screen() instanceof AbstractContainerScreen<?>){
+            if(McMinecraftClient.screen() instanceof AbstractContainerScreen<?>){
                 return true;
             }
         }

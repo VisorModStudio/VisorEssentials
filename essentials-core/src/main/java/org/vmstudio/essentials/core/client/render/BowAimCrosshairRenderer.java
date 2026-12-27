@@ -7,10 +7,13 @@ import com.mojang.renderpearl.api.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import org.vmstudio.visor.api.compatibility.mcversion.render.McGlState;
-import org.vmstudio.visor.api.compatibility.mcversion.render.McRenderUtils;
-import org.vmstudio.visor.api.compatibility.mcversion.render.McShaders;
-import org.vmstudio.visor.api.compatibility.mcversion.render.McVertexBuilder;
+import org.vmstudio.visor.api.compatibility.multiversion.gui.McGui;
+import org.vmstudio.visor.api.compatibility.multiversion.render.pipeline.McBlendFactor;
+import org.vmstudio.visor.api.compatibility.multiversion.render.pipeline.McDrawInputs;
+import org.vmstudio.visor.api.compatibility.multiversion.render.pipeline.McRenderPipeline;
+import org.vmstudio.visor.api.compatibility.multiversion.render.pipeline.McShaders;
+import org.vmstudio.visor.api.compatibility.multiversion.render.pipeline.McVertexBuilder;
+import org.vmstudio.visor.api.compatibility.multiversion.render.vertex.McPoseStack;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
@@ -38,8 +41,8 @@ import static org.vmstudio.essentials.core.client.AddonEntryClient.MC;
 
 public class BowAimCrosshairRenderer implements VREventListener {
 
-    private static final Identifier ICONS_LOC = McRenderUtils.crosshairTexture();
-    private static final float UV_SIZE = McRenderUtils.crosshairUvSize();
+    private static final Identifier ICONS_LOC = McGui.crosshairTexture();
+    private static final float UV_SIZE = McGui.crosshairUvSize();
 
     private static final double MAX_AIM_DISTANCE = 64.0;
     private static final float SCALE_REF_DISTANCE = 4.5f;
@@ -49,6 +52,15 @@ public class BowAimCrosshairRenderer implements VREventListener {
     private static final float MISS_BRIGHTNESS = 0.5f;
     private static final float READY_BRIGHTNESS = 0.4f;
     private static final float MIN_LIGHT = 0.15f;
+
+    private static final McRenderPipeline PIPELINE = McRenderPipeline
+            .builder(McShaders.Core.POSITION_TEX_COLOR, DefaultVertexFormat.POSITION_TEX_COLOR, PrimitiveTopology.QUADS)
+            .withDepthTest(GL11C.GL_ALWAYS)
+            .withDepthWrite(false)
+            .withBlend(McBlendFactor.ONE_MINUS_DST_COLOR, McBlendFactor.ONE_MINUS_SRC_COLOR,
+                    McBlendFactor.ONE, McBlendFactor.ZERO)
+            .withCull(false)
+            .build();
 
     public BowAimCrosshairRenderer(@NotNull VisorAddon owner) {
         VisorAPI.eventBus().registerListener(owner, this);
@@ -150,24 +162,6 @@ public class BowAimCrosshairRenderer implements VREventListener {
         float pitch = (float) Math.toDegrees(Mth.atan2(-aimDir.y, horizontalLength));
 
         // --- Setup ---
-        McGlState.setShaderColor(1f, 1f, 1f, 1f);
-
-        McGlState.enableDepthTest();
-        McGlState.depthMask(false);
-        McGlState.depthFunc(GL11C.GL_ALWAYS);
-
-        McGlState.enableBlend();
-        McGlState.blendFuncSeparate(
-                McGlState.Blend.ONE_MINUS_DST_COLOR,
-                McGlState.Blend.ONE_MINUS_SRC_COLOR,
-                McGlState.Blend.ONE,
-                McGlState.Blend.ZERO
-        );
-        McGlState.disableCull();
-
-        McGlState.setShaderTexture(0, ICONS_LOC);
-        McShaders.use(McShaders.Core.POSITION_TEX_COLOR);
-
         poseStack.pushPose();
 
         poseStack.setIdentity();
@@ -182,13 +176,13 @@ public class BowAimCrosshairRenderer implements VREventListener {
         );
 
         // --- Render ---
-        McRenderUtils.rotate(poseStack, Axis.YP.rotationDegrees(-yaw));
-        McRenderUtils.rotate(poseStack, Axis.XP.rotationDegrees(pitch));
+        McPoseStack.rotate(poseStack, Axis.YP.rotationDegrees(-yaw));
+        McPoseStack.rotate(poseStack, Axis.XP.rotationDegrees(pitch));
         poseStack.scale(scale, scale, scale);
         Matrix4f mat = poseStack.last().pose();
 
         McVertexBuilder buf = McVertexBuilder.get();
-        buf.begin(PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+        buf.begin(PIPELINE);
         buf.vertex(mat, -1f, 1f, 0f)
                 .uv(UV_SIZE, 0f)
                 .color(brightness, brightness, brightness, 1f)
@@ -205,15 +199,9 @@ public class BowAimCrosshairRenderer implements VREventListener {
                 .uv(UV_SIZE, UV_SIZE)
                 .color(brightness, brightness, brightness, 1f)
                 .endVertex();
-        buf.draw();
+        buf.draw(new McDrawInputs().texture(0, ICONS_LOC));
 
         // --- Restore ---
         poseStack.popPose();
-        McGlState.setShaderColor(1f, 1f, 1f, 1f);
-        McGlState.enableCull();
-        McGlState.defaultBlendFunc();
-        McGlState.disableBlend();
-        McGlState.depthMask(true);
-        McGlState.depthFunc(GL11C.GL_LEQUAL);
     }
 }

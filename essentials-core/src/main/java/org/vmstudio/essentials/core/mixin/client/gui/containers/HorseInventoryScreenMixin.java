@@ -4,7 +4,7 @@ package org.vmstudio.essentials.core.mixin.client.gui.containers;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import org.vmstudio.essentials.core.client.extensions.AbstractContainerScreenExtension;
 import org.vmstudio.essentials.core.common.VisorEssentials;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McIdentifier;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.HorseInventoryScreen;
@@ -34,7 +34,7 @@ public abstract class HorseInventoryScreenMixin<T extends AbstractMountInventory
     @Inject(method = "<init>", at = @At("TAIL"))
     private void visorEssentials$onInit(CallbackInfo ci) {
         if (((Object) this) instanceof HorseInventoryScreen) {
-            visorEssentials$VrTexture = McVersionUtils.newResourceLoc(
+            visorEssentials$VrTexture = McIdentifier.create(
                     VisorEssentials.MOD_ID,
                     "textures/gui/container/horse.png"
             );

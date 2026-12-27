@@ -13,7 +13,7 @@ import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import org.vmstudio.essentials.core.compatibility.mcversion.EssentialsGuiUtils;
-import org.vmstudio.visor.api.compatibility.mcversion.gui.McGuiUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.gui.McGuiGraphics;
 
 import java.util.Collection;
 import java.util.List;
@@ -76,7 +76,7 @@ public abstract class VRInvEffectInvScreen extends AbstractContainerScreen<Abstr
 
                 if (mobEffectInstance != null) {
                     List<Component> list = List.of(this.getEffectName(mobEffectInstance), this.getEffectDuration(mobEffectInstance));
-                    EssentialsGuiUtils.setTooltipForNextFrame(guiGraphics, this.font, list, mouseX, mouseY);
+                    McGuiGraphics.renderTooltip(guiGraphics, this.font, list, mouseX, mouseY);
                 }
             }
 
@@ -113,9 +113,9 @@ public abstract class VRInvEffectInvScreen extends AbstractContainerScreen<Abstr
 
         for(MobEffectInstance mobEffectInstance : effects) {
             Component component = this.getEffectName(mobEffectInstance);
-            McGuiUtils.drawString(guiGraphics, this.font, component, renderX + 10 + 18, i + 6, 0xFFFFFFFF);
+            McGuiGraphics.drawString(guiGraphics, this.font, component, renderX + 10 + 18, i + 6, 0xFFFFFFFF);
             Component component2 = this.getEffectDuration(mobEffectInstance);
-            McGuiUtils.drawString(guiGraphics, this.font, component2, renderX + 10 + 18, i + 6 + 10, 0xFF7F7F7F);
+            McGuiGraphics.drawString(guiGraphics, this.font, component2, renderX + 10 + 18, i + 6 + 10, 0xFF7F7F7F);
             i += yOffset;
         }
 

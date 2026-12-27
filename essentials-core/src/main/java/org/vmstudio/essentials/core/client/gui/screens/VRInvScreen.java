@@ -1,7 +1,6 @@
 package org.vmstudio.essentials.core.client.gui.screens;
 
 import org.vmstudio.essentials.core.client.gui.InventoryEntityPreview;
-import org.vmstudio.essentials.core.compatibility.mcversion.EssentialsGuiUtils;
 import org.vmstudio.visor.api.VisorAPI;
 import org.vmstudio.essentials.core.client.gui.ContainerSlot;
 import org.vmstudio.essentials.core.client.gui.RecipeBookButton;
@@ -35,8 +34,9 @@ import net.minecraft.client.input.MouseButtonEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.vmstudio.visor.api.client.gui.GuiTexture;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionClientUtils;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McMinecraftClient;
+import org.vmstudio.visor.api.compatibility.multiversion.McIdentifier;
+import org.vmstudio.visor.api.compatibility.multiversion.gui.McGuiGraphics;
 import org.vmstudio.visor.api.server.VRServerSettings;
 
 import java.util.List;
@@ -44,15 +44,15 @@ import java.util.List;
 
 public class VRInvScreen extends VRInvEffectInvScreen implements AbstractContainerScreenExtension, RecipeUpdateListener {
     private GuiTexture IMAGE_FULL = new GuiTexture(
-            McVersionUtils.newResourceLoc(VisorEssentials.MOD_ID,"textures/gui/inventory.png"),
+            McIdentifier.create(VisorEssentials.MOD_ID,"textures/gui/inventory.png"),
             0,0,258,156
     );
     private GuiTexture IMAGE_FULL_WITH_OFFHAND = new GuiTexture(
-            McVersionUtils.newResourceLoc(VisorEssentials.MOD_ID,"textures/gui/inventory_with_offhand.png"),
+            McIdentifier.create(VisorEssentials.MOD_ID,"textures/gui/inventory_with_offhand.png"),
             0,0,278,156
     );
     private GuiTexture IMAGE_SIMPLIFIED = new GuiTexture(
-            McVersionUtils.newResourceLoc(VisorEssentials.MOD_ID,"textures/gui/inventory_simplified.png"),
+            McIdentifier.create(VisorEssentials.MOD_ID,"textures/gui/inventory_simplified.png"),
             0,0,258,156
     );
 
@@ -290,7 +290,7 @@ public class VRInvScreen extends VRInvEffectInvScreen implements AbstractContain
     }
 
     private void openCreativeInventory() {
-        McVersionClientUtils.setScreen(new CreativeModeInventoryScreen(
+        McMinecraftClient.setScreen(new CreativeModeInventoryScreen(
                 this.minecraft.player,
                 this.minecraft.player.connection.enabledFeatures(),
                 this.minecraft.options.operatorItemsTab().get()
@@ -306,7 +306,7 @@ public class VRInvScreen extends VRInvEffectInvScreen implements AbstractContain
         // the slot tooltip is part of super since 26.1
         super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
         if (recipeBookAvailable) {
-            EssentialsGuiUtils.nextStratum(guiGraphics);
+            McGuiGraphics.nextStratum(guiGraphics);
             this.recipeBookComponent.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
             this.recipeBookComponent.extractTooltip(guiGraphics, mouseX, mouseY, this.hoveredSlot);
         }
@@ -318,7 +318,7 @@ public class VRInvScreen extends VRInvEffectInvScreen implements AbstractContain
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         if (recipeBookAvailable) {
-            EssentialsGuiUtils.nextStratum(guiGraphics);
+            McGuiGraphics.nextStratum(guiGraphics);
             this.recipeBookComponent.render(guiGraphics, mouseX, mouseY, partialTick);
         }
         this.renderTooltip(guiGraphics, mouseX, mouseY);

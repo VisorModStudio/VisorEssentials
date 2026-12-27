@@ -4,7 +4,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.resources.Identifier;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McIdentifier;
 
 
 public final class RecipeBookButton {
@@ -14,7 +14,7 @@ public final class RecipeBookButton {
 
     //? if <1.20.2 {
     /*private static final ResourceLocation TEXTURE =
-            McVersionUtils.newResourceLoc("textures/gui/recipe_button.png");
+            McIdentifier.create("textures/gui/recipe_button.png");
     *///?}
 
     private RecipeBookButton() {

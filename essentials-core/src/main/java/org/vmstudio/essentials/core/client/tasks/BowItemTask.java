@@ -18,8 +18,8 @@ import org.vmstudio.essentials.core.common.network.EssentialsChannel;
 import org.vmstudio.essentials.core.common.network.toserver.BowDrawCancelPayloadToServer;
 import org.vmstudio.essentials.core.common.network.toserver.BowTensionPayloadToServer;
 import org.vmstudio.visor.api.VisorAPI;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionClientUtils;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McMinecraftClient;
+import org.vmstudio.visor.api.compatibility.multiversion.world.item.McItemStack;
 import org.vmstudio.visor.api.client.ClientFeature;
 import org.vmstudio.visor.api.client.events.AllowClientFeatureVREvent;
 import org.vmstudio.visor.api.client.events.gui.CursorFocusChangedVREvent;
@@ -155,7 +155,7 @@ public class BowItemTask extends VisorTask implements VREventListener {
         if (!arrowItem.is(ItemTags.ARROWS)) {
             arrowItem = ItemStack.EMPTY;
         }
-        int useDuration = McVersionUtils.useDuration(bowItem, player);
+        int useDuration = McItemStack.useDuration(bowItem, player);
 
         // Conditions for being able to draw the bow
         if (!arrowItem.isEmpty()
@@ -262,7 +262,7 @@ public class BowItemTask extends VisorTask implements VREventListener {
         if(!EssentialsClientSettings.isBetterBowActive()){
             return false;
         }
-        if(McVersionClientUtils.screen() != null){
+        if(McMinecraftClient.screen() != null){
             return false;
         }
         if (!isEnabled() || player == null || MC.gameMode == null) return false;

@@ -11,11 +11,12 @@ import org.vmstudio.essentials.core.client.EssentialsClientSettings;
 import org.vmstudio.essentials.core.common.EssentialsFeature;
 import org.vmstudio.essentials.core.common.VisorEssentials;
 import org.vmstudio.essentials.core.server.EssentialsServerSettings;
-import org.vmstudio.visor.api.compatibility.mcversion.McVersionClientUtils;
-import org.vmstudio.visor.api.compatibility.mcversion.gui.McGuiUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.McMinecraftClient;
+import org.vmstudio.visor.api.compatibility.multiversion.gui.McGuiGraphics;
+import org.vmstudio.visor.api.compatibility.multiversion.gui.McScreen;
 
 
-public class EssentialsSettingsScreen extends Screen {
+public class EssentialsSettingsScreen extends McScreen {
 
     private static final int BUTTON_WIDTH = 200;
     private static final int ROW_HEIGHT = 24;
@@ -73,22 +74,13 @@ public class EssentialsSettingsScreen extends Screen {
 
     @Override
     public void onClose() {
-        McVersionClientUtils.setScreen(parent);
+        McMinecraftClient.setScreen(parent);
     }
 
     @Override
-    //? if >=26.1 {
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-    //?} elif >=1.20.2 {
-    /*public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-    *///?} else {
-    /*public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics);
-        super.render(graphics, mouseX, mouseY, partialTick);
-    *///?}
+    protected void mcRenderContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        super.mcRenderContents(graphics, mouseX, mouseY, partialTick);
         // 1.21.6+ skips text without an alpha byte
-        McGuiUtils.drawCenteredString(graphics, this.font, this.title, this.width / 2, 12, 0xFFFFFFFF);
+        McGuiGraphics.drawCenteredString(graphics, this.font, this.title, this.width / 2, 12, 0xFFFFFFFF);
     }
 }

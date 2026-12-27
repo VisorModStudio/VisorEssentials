@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
-import org.vmstudio.visor.api.compatibility.mcversion.render.McRenderUtils;
+import org.vmstudio.visor.api.compatibility.multiversion.render.vertex.McPoseStack;
 *///?}
 
 // the player model of the VR inventory panel
@@ -64,7 +64,7 @@ public final class InventoryEntityPreview {
     public static void renderEntityInInventory(GuiGraphics guiGraphics, int x, int y, int scale, Quaternionf pose, @Nullable Quaternionf cameraOrientation, LivingEntity entity) {
         guiGraphics.pose().pushPose();
         guiGraphics.pose().translate(x, y, (double)50.0F);
-        McRenderUtils.mulPose(guiGraphics.pose(), (new Matrix4f()).scaling((float)scale, (float)scale, (float)(-scale)));
+        McPoseStack.mulPose(guiGraphics.pose(), (new Matrix4f()).scaling((float)scale, (float)scale, (float)(-scale)));
         guiGraphics.pose().mulPose(pose);
         Lighting.setupForEntityInInventory();
         EntityRenderDispatcher entityRenderDispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
