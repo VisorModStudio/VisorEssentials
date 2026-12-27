@@ -66,6 +66,12 @@ public class RemoteOverlayRenderHelper implements VREventListener {
             .withColorWrite(true, false)
             .build();
 
+    //? if <1.21 {
+    /*private static final MultiBufferSource.BufferSource DISPLAY_TEXT_BUFFER = MultiBufferSource.immediate(new BufferBuilder(256));
+    *///?} elif <26.2 {
+    /*private static final MultiBufferSource.BufferSource DISPLAY_TEXT_BUFFER = MultiBufferSource.immediate(new ByteBufferBuilder(256));
+    *///?}
+
     public RemoteOverlayRenderHelper(@NotNull VisorAddon owner) {
         VisorAPI.eventBus().registerListener(owner, this);
         ModLoader.get().addToRenderPipeline(
@@ -154,11 +160,6 @@ public class RemoteOverlayRenderHelper implements VREventListener {
     private static void renderPlaceholderText(@NotNull PoseStack poseStack,
                                               @NotNull Font font,
                                               boolean backSide) {
-        //? if <1.21 {
-        /*MultiBufferSource.BufferSource bufferSource = MultiBufferSource.immediate(new BufferBuilder(256));
-        *///?} elif <26.2 {
-        /*MultiBufferSource.BufferSource bufferSource = MultiBufferSource.immediate(new ByteBufferBuilder(256));
-        *///?}
         float textWidth = font.width(DISPLAY_TEXT);
         float textX = -textWidth / 2.0F;
         float textY = -font.lineHeight / 2.0F;
@@ -191,12 +192,12 @@ public class RemoteOverlayRenderHelper implements VREventListener {
                 DISPLAY_TEXT_COLOR.asInt(),
                 false,
                 poseStack.last().pose(),
-                bufferSource,
+                DISPLAY_TEXT_BUFFER,
                 Font.DisplayMode.NORMAL,
                 0,
                 15728880
         );
-        bufferSource.endBatch();
+        DISPLAY_TEXT_BUFFER.endBatch();
         *///?}
         poseStack.popPose();
     }
@@ -212,8 +213,10 @@ public class RemoteOverlayRenderHelper implements VREventListener {
                 .getVRLocalPlayer()
                 .getPoseData(PlayerPoseType.RENDER)
                 .getCameraPose(event.getRenderPass());
+        PoseStack poseStack = new PoseStack();
+        McPoseStack.mulPose(poseStack, cameraPose.getRotation().transpose(new Matrix4f()));
         render(
-                event.getPoseStack(),
+                poseStack,
                 new Vec3(
                         cameraPose.getPosition().x(),
                         cameraPose.getPosition().y(),
