@@ -16,7 +16,7 @@ visor_version_range_forgelike = "[0.7.0-alpha.1,)"
 
 # ---- Common dependencies ----------------------------------------------------------------------
 fabric_loader_version = "0.16.14"
-fabric_loader_version_range = ">=0.14.14"
+fabric_loader_version_range = ">=0.16.2"
 # Compatibility level of the mixin configs: JAVA_<level>
 mixin_compat_level    = 17
 mixin_extras_version  = "0.4.1"
